@@ -1,0 +1,7 @@
+name:        "PaperTest"
+description: "${project.description}"
+authors:     ["cowtorode"]
+
+main:        "io.github.cowtorode.PaperTest"
+version:     "${project.version}"
+api-version: "1.21"
