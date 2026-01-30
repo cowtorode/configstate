@@ -34,5 +34,6 @@ public class VelocityTest {
 		heldPlayers = new ConfigStateListener(logger, mainOut);
 
 		server.getEventManager().register(this, heldPlayers);
+		server.getCommandManager().register(server.getCommandManager().metaBuilder("test").build(), new TestCommand(mainOut));
 	}
 }
