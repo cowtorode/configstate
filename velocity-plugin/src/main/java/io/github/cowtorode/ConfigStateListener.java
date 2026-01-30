@@ -3,10 +3,17 @@ package io.github.cowtorode;
 import com.velocitypowered.api.event.EventTask;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.connection.DisconnectEvent;
-import com.velocitypowered.api.event.player.configuration.PlayerConfigurationEvent;
+import com.velocitypowered.api.event.connection.LoginEvent;
+import com.velocitypowered.api.event.connection.PreLoginEvent;
+import com.velocitypowered.api.event.player.PlayerChannelRegisterEvent;
+import com.velocitypowered.api.event.player.PlayerChannelUnregisterEvent;
+import com.velocitypowered.api.event.player.PlayerChooseInitialServerEvent;
+import com.velocitypowered.api.event.player.configuration.*;
 import com.velocitypowered.api.proxy.Player;
 import org.slf4j.Logger;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -46,12 +53,63 @@ public class ConfigStateListener {
 		}
 	}
 
+	private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("mm:ss.SSS");
+
+	private String now() {
+		return LocalDateTime.now().format(formatter);
+	}
+
+	@Subscribe
+	private void onPreLogin(PreLoginEvent event) {
+		logger.info("PreLoginEvent at {} (user={})", now(), event.getUsername());
+	}
+
+	@Subscribe
+	private void onLogin(LoginEvent event) {
+		logger.info("LoginEvent at {} (user={})", now(), event.getPlayer().getUsername());
+	}
+
+	@Subscribe
+	private void onRegister(PlayerChannelRegisterEvent event) {
+		logger.info("PlayerChannelRegisterEvent at {} (user={})", now(), event.getPlayer().getUsername());
+	}
+
+	@Subscribe
+	private void onUnregister(PlayerChannelUnregisterEvent event) {
+		logger.info("PlayerChannelUnregisterEvent at {} (user={})", now(), event.getPlayer().getUsername());
+	}
+
+	@Subscribe
+	private void onChoose(PlayerChooseInitialServerEvent event) {
+		logger.info("PlayerChooseInitialServerEvent at {} (user={})", now(), event.getPlayer().getUsername());
+	}
+
+	@Subscribe
+	private void onEnterConfig(PlayerEnterConfigurationEvent event) {
+		logger.info("PlayerEnterConfigurationEvent at {} (user={})", now(), event.player().getUsername());
+	}
+
+	@Subscribe
+	private void onEnteredConfig(PlayerEnteredConfigurationEvent event) {
+		logger.info("PlayerEnteredConfigurationEvent at {} (user={})", now(), event.player().getUsername());
+	}
+
+	@Subscribe
+	private void onFinishConfig(PlayerFinishConfigurationEvent event) {
+		logger.info("PlayerFinishConfigurationEvent at {} (user={})", now(), event.player().getUsername());
+	}
+
+	@Subscribe
+	private void onFinishedConfig(PlayerFinishedConfigurationEvent event) {
+		logger.info("PlayerFinishedConfigurationEvent at {} (user={})", now(), event.player().getUsername());
+	}
+
 	@Subscribe
 	private EventTask onConfiguration(PlayerConfigurationEvent event) {
 		Player player = event.player();
 		UUID uuid = player.getUniqueId();
 
-		logger.info("Player has begun configuration (uuid={},username={})", uuid, player.getUsername());
+		logger.info("PlayerConfigurationEvent at {} (user={})", now(), event.player().getUsername());
 
 		CompletableFuture<Void> releasedFuture = hold(uuid, 10, TimeUnit.SECONDS);
 
